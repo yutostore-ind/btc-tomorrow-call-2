@@ -33,6 +33,12 @@ if (line !== line.trim() || line.includes("  ")) {
   );
 }
 
+// The brief requires an exact price level and a dated call: the line must
+// name a dollar price and say "tomorrow", otherwise it is not a call.
+if (!/\$\d/.test(line) || !line.includes("tomorrow")) {
+  throw new Error("entry line must name an exact $ price for tomorrow");
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
 console.log(line);
