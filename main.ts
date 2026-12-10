@@ -25,6 +25,14 @@ if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry line must stay one line");
 }
 
+// The line must not carry leading/trailing whitespace or double spaces:
+// a clean one-line call reads as a single breath, with no padding.
+if (line !== line.trim() || line.includes("  ")) {
+  throw new Error(
+    "entry line must not have leading/trailing whitespace or double spaces",
+  );
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
 console.log(line);
